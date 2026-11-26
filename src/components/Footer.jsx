@@ -6,9 +6,14 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
-        <p>
-          &copy; {currentYear} {PERSONAL_INFO.name}
-        </p>
+        <div className="footer-brand">
+          <p className="footer-copy">
+            &copy; {currentYear} {PERSONAL_INFO.name}
+          </p>
+          <p className="footer-meta">
+            {PERSONAL_INFO.title} &bull; {PERSONAL_INFO.location}
+          </p>
+        </div>
 
         <nav aria-label="Footer navigation">
           <ul className="footer-nav">
@@ -18,12 +23,24 @@ export default function Footer() {
               </li>
             ))}
             <li>
+              <a href={`mailto:${PERSONAL_INFO.email}`}>Email</a>
+            </li>
+            <li>
               <a
                 href={PERSONAL_INFO.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href={PERSONAL_INFO.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
               </a>
             </li>
           </ul>

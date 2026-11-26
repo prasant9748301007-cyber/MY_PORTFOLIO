@@ -1,47 +1,49 @@
 import { PROJECTS } from '../data/portfolio';
+import { ExternalLinkIcon, GitHubIcon } from './Icons';
 
 export default function Projects() {
   return (
-    <section id="projects" className="section" aria-labelledby="projects-heading">
+    <section id="projects" className="section section--tinted" aria-labelledby="projects-heading">
       <div className="container">
-        <h2 id="projects-heading" className="section-title">
-          Projects
-        </h2>
+        <div className="section-header">
+          <p className="section-eyebrow">Selected Work</p>
+          <h2 id="projects-heading" className="section-title">
+            Projects
+          </h2>
+          <p className="section-subtitle">
+            Completed academic and personal software projects spanning web development, backend APIs, system utilities, and computer vision.
+          </p>
+        </div>
 
-        <div className="projects-list">
-          {PROJECTS.map((project) => {
-            const isInProgress = project.status.toLowerCase() === 'in progress';
+        <div className="projects-grid">
+          {PROJECTS.map((project) => (
+            <article key={project.id} className="project-card">
+              <div className="project-header">
+                <h3 className="project-title">{project.name}</h3>
+                <span className="project-status">{project.status}</span>
+              </div>
 
-            return (
-              <article key={project.id} className="project-card">
-                <div className="project-header">
-                  <h3 className="project-title">{project.name}</h3>
-                  <span
-                    className={`project-status ${
-                      isInProgress ? 'project-status--in-progress' : ''
-                    }`}
-                  >
-                    {project.status}
-                  </span>
-                </div>
+              <p className="project-description">{project.description}</p>
 
-                <p className="project-description">{project.description}</p>
+              <ul className="project-tech" aria-label={`Technologies used in ${project.name}`}>
+                {project.technologies.map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
 
-                <ul className="project-tech" aria-label={`Technologies used in ${project.name}`}>
-                  {project.technologies.map((tech) => (
-                    <li key={tech}>{tech}</li>
-                  ))}
-                </ul>
-
+              {(project.githubUrl || project.liveDemoUrl) && (
                 <div className="project-links">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link"
-                  >
-                    GitHub Repository
-                  </a>
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link"
+                    >
+                      <GitHubIcon size={15} />
+                      <span>GitHub Repository</span>
+                    </a>
+                  )}
 
                   {project.liveDemoUrl && (
                     <a
@@ -50,13 +52,14 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="project-link"
                     >
-                      Live Demo
+                      <ExternalLinkIcon size={14} />
+                      <span>Live Demo</span>
                     </a>
                   )}
                 </div>
-              </article>
-            );
-          })}
+              )}
+            </article>
+          ))}
         </div>
       </div>
     </section>

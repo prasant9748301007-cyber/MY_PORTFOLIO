@@ -1,18 +1,23 @@
-// Centralized portfolio content and verified GitHub repository data.
-// Update personal contact details or replace `/profile-placeholder.svg` with your own photo in `public/`.
+// Centralized portfolio content and verified project/CV data.
+// To use your own photo, place it in `public/` (e.g., `public/profile.jpg`)
+// and update `PERSONAL_INFO.profileImage` to `'/profile.jpg'`.
 
 export const PERSONAL_INFO = {
   name: 'Prasant Khadka',
+  initials: 'PK',
   title: 'Aspiring Full-Stack Developer',
   tagline:
-    'Bachelor of Information Technology (BIT) student building web applications, REST APIs, and C++ systems. Currently looking for IT internships to learn and contribute.',
-  profileImage: '/profile-placeholder.svg',
-  profileImageAlt: 'Prasant Khadka profile photo placeholder',
+    'Fourth-year Bachelor of Information Technology (BIT) student building web applications, backend services, and practical software projects. Currently seeking IT internship opportunities.',
+  location: 'Dolakha, Nepal',
+  phone: '+977 9748301007',
+  phoneHref: 'tel:+9779748301007',
+  email: 'prasantkhadka812@gmail.com',
   githubUrl: 'https://github.com/prasant9748301007-cyber',
   githubHandle: 'prasant9748301007-cyber',
-  // Replace with your preferred public contact email before sharing with recruiters.
-  email: 'prasant.khadka@example.com',
-  isEmailPlaceholder: true,
+  linkedinUrl: 'https://linkedin.com/in/prasant-khadka-7032bb345',
+  linkedinHandle: 'prasant-khadka-7032bb345',
+  profileImage: '/profile-placeholder.svg',
+  profileImageAlt: 'Prasant Khadka profile photo placeholder',
 };
 
 export const NAV_LINKS = [
@@ -26,79 +31,76 @@ export const NAV_LINKS = [
 
 export const ABOUT_INFO = {
   paragraphs: [
-    'I am an aspiring full-stack developer currently pursuing a Bachelor of Information Technology (BIT). I enjoy understanding how software works end-to-end—from designing clean user interfaces to writing reliable backend services and structured C++ programs.',
-    'Most of my learning comes from building practical projects and reading documentation carefully. Right now, I am focused on strengthening my JavaScript, Python, and backend engineering fundamentals while looking for IT internship opportunities where I can grow alongside experienced developers.',
+    'I am a fourth-year Bachelor of Information Technology (BIT) student at Kantipur City College, Purbanchal University. I have hands-on experience building web applications and software projects.',
+    'My interests include web development, backend development, software development, media processing, and AI-based projects. I am currently looking for IT internship opportunities where I can improve my skills and gain practical experience.',
   ],
   highlights: [
-    { label: 'Experience', value: 'Fresher' },
-    { label: 'Education', value: 'Bachelor of Information Technology (BIT)' },
-    { label: 'Interests', value: 'Full-Stack Web Development & Backend APIs' },
-    { label: 'Availability', value: 'Open to IT Internships' },
+    { label: 'Degree', value: 'BIT (4th Year, 7th Semester)' },
+    { label: 'Location', value: 'Dolakha, Nepal' },
+    {
+      label: 'Focus Areas',
+      value: 'Web, Backend, Software & AI Projects',
+    },
+    { label: 'Status', value: 'Open to IT Internships' },
   ],
 };
 
-// Strictly derived from public repositories at https://github.com/prasant9748301007-cyber
 export const SKILL_CATEGORIES = [
   {
     category: 'Programming Languages',
-    items: ['Python', 'C++ (C++17)', 'JavaScript', 'HTML5', 'CSS3'],
+    items: ['Python', 'Java', 'PHP', 'C', 'C++'],
   },
   {
     category: 'Frontend Development',
-    items: [
-      'Semantic HTML',
-      'Responsive CSS (Flexbox & Grid)',
-      'Vanilla JavaScript (ES Modules)',
-      'Vite',
-    ],
+    items: ['HTML', 'CSS', 'JavaScript'],
   },
   {
     category: 'Backend Development',
-    items: [
-      'FastAPI',
-      'Uvicorn',
-      'Pydantic',
-      'REST API Design',
-      'Flat-File Persistence',
-    ],
+    items: ['FastAPI'],
   },
   {
-    category: 'Tools and Technologies',
-    items: ['Git', 'GitHub', 'CMake', 'Docker', 'Pytest', 'FFmpeg', 'yt-dlp', 'YOLOv8'],
+    category: 'Database',
+    items: ['MySQL', 'SQL'],
+  },
+  {
+    category: 'Development Tools',
+    items: ['Git', 'GitHub', 'VS Code', 'Docker'],
+  },
+  {
+    category: 'Additional Technologies',
+    items: ['YOLOv8', 'yt-dlp', 'FFmpeg'],
   },
 ];
 
-// Prioritized from public repositories at https://github.com/prasant9748301007-cyber
 export const PROJECTS = [
   {
     id: 'clipfetch',
-    name: 'ClipFetch – Media Downloader',
+    name: 'ClipFetch — Media Downloader Web Application',
     status: 'Completed',
     description:
-      'A FastAPI service and static web interface for downloading authorized public video (MP4) and audio (MP3) from TikTok, Instagram, and Facebook. Uses yt-dlp and FFmpeg for media processing alongside URL allowlisting and an outbound filtering proxy.',
-    technologies: [
-      'Python',
-      'FastAPI',
-      'Uvicorn',
-      'yt-dlp',
-      'FFmpeg',
-      'HTML',
-      'CSS',
-      'JavaScript',
-      'Docker',
-      'Pytest',
-    ],
+      'Developed a web application to handle authorized media-download requests. Implemented URL validation and backend request handling with FastAPI, and integrated yt-dlp and FFmpeg for MP4 video and MP3 audio processing.',
+    technologies: ['Python', 'FastAPI', 'JavaScript', 'yt-dlp', 'FFmpeg'],
     githubUrl: 'https://github.com/prasant9748301007-cyber/ClipFetch-Media-Downloader-',
     liveDemoUrl: null,
   },
   {
     id: 'hamrobio',
-    name: 'HamroBio',
-    status: 'In Progress',
+    name: 'HamroBio — Personal Portfolio & Bio-Link Platform',
+    status: 'Completed',
     description:
-      'A responsive frontend portfolio and link-in-bio platform featuring a live preview studio and multi-page portfolio templates for developers, video editors, and writers, bundled with Vite.',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'Vite'],
+      'A responsive portfolio and bio-link platform with customizable profiles and templates for developers, video editors, and writers to showcase personal information and professional links.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
     githubUrl: 'https://github.com/prasant9748301007-cyber/HamroBio',
+    liveDemoUrl: null,
+  },
+  {
+    id: 'product-flow-tracer',
+    name: 'Product Flow Tracer — Inventory Management System',
+    status: 'Completed',
+    description:
+      'Built an inventory management application for organizing products and tracking product flow.',
+    technologies: ['Java'],
+    githubUrl: null,
     liveDemoUrl: null,
   },
   {
@@ -106,25 +108,48 @@ export const PROJECTS = [
     name: 'Student Management System',
     status: 'Completed',
     description:
-      'A modular terminal-based management system written in standard C++17 using object-oriented programming and flat-file persistence. Handles student and teacher records, courses, attendance, examinations, grading, fee payments, and text reports.',
-    technologies: ['C++17', 'OOP', 'CMake', 'File Handling'],
+      'Completed an application for managing student records, attendance, and academic results using file-based storage.',
+    technologies: ['C++'],
     githubUrl: 'https://github.com/prasant9748301007-cyber/Student-Management-System',
     liveDemoUrl: null,
   },
   {
-    id: 'ppe-detection',
-    name: 'PPE Detection System',
-    status: 'In Progress',
+    id: 'smartvision',
+    name: 'SmartVision — AI-Powered PPE Detection System',
+    status: 'Completed',
     description:
-      'A construction-site personal protective equipment (PPE) detection application built with YOLOv8m, a FastAPI inference backend, and an HTML/JavaScript frontend.',
-    technologies: ['Python', 'FastAPI', 'YOLOv8', 'HTML', 'JavaScript', 'Jupyter Notebook'],
+      'Developed an AI-powered system to identify safety equipment, including helmets and protective vests, in construction-site footage.',
+    technologies: ['Python', 'FastAPI', 'YOLOv8'],
     githubUrl: 'https://github.com/prasant9748301007-cyber/object_detection',
+    liveDemoUrl: null,
+  },
+  {
+    id: 'tic-tac-toe',
+    name: 'Tic-Tac-Toe Game',
+    status: 'Completed',
+    description:
+      'Created a command-line Tic-Tac-Toe game using the C programming language.',
+    technologies: ['C'],
+    githubUrl: null,
     liveDemoUrl: null,
   },
 ];
 
-export const EDUCATION_INFO = {
-  degree: 'Bachelor of Information Technology (BIT)',
-  description:
-    'Building a foundation in programming, data structures, object-oriented design, and web technologies through coursework and hands-on software projects.',
-};
+export const EDUCATION_LIST = [
+  {
+    id: 'bit',
+    degree: 'Bachelor of Information Technology (BIT)',
+    institution: 'Kantipur City College (KCC), Purbanchal University',
+    location: 'Putalisadak, Kathmandu',
+    period: '2023 – Present',
+    details: 'Fourth Year, Seventh Semester • Expected Graduation: 2027',
+  },
+  {
+    id: 'plus-two',
+    degree: 'Higher Secondary Education (+2)',
+    institution: 'Nobel Academy',
+    location: 'New Baneshwor, Kathmandu',
+    period: null,
+    details: null,
+  },
+];

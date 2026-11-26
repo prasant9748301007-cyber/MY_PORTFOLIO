@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolio';
 import { validateContactForm } from '../utils/validation';
+import { GitHubIcon, LinkedInIcon, MailIcon, MapPinIcon, PhoneIcon } from './Icons';
 
 const INITIAL_VALUES = {
   name: '',
@@ -60,40 +61,90 @@ export default function Contact() {
     : null;
 
   return (
-    <section id="contact" className="section" aria-labelledby="contact-heading">
+    <section id="contact" className="section section--tinted" aria-labelledby="contact-heading">
       <div className="container">
-        <h2 id="contact-heading" className="section-title">
-          Contact
-        </h2>
+        <div className="section-header">
+          <p className="section-eyebrow">Get In Touch</p>
+          <h2 id="contact-heading" className="section-title">
+            Contact
+          </h2>
+          <p className="section-subtitle">
+            I am currently looking for IT internship opportunities where I can learn, contribute, and gain practical industry experience.
+          </p>
+        </div>
 
         <div className="contact-grid">
           <div className="contact-details">
-            <p className="contact-intro">
-              I am actively looking for IT internship opportunities and entry-level
-              developer roles. Feel free to reach out via email, GitHub, or the form.
-            </p>
-
             <ul className="contact-list">
-              <li>
-                <span className="contact-label">Email</span>
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="contact-value-link"
-                >
-                  {PERSONAL_INFO.email}
-                </a>
+              <li className="contact-card">
+                <span className="contact-icon" aria-hidden="true">
+                  <MailIcon size={18} />
+                </span>
+                <div>
+                  <span className="contact-label">Email</span>
+                  <a
+                    href={`mailto:${PERSONAL_INFO.email}`}
+                    className="contact-value-link"
+                  >
+                    {PERSONAL_INFO.email}
+                  </a>
+                </div>
               </li>
 
-              <li>
-                <span className="contact-label">GitHub</span>
-                <a
-                  href={PERSONAL_INFO.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-value-link"
-                >
-                  github.com/{PERSONAL_INFO.githubHandle}
-                </a>
+              <li className="contact-card">
+                <span className="contact-icon" aria-hidden="true">
+                  <PhoneIcon size={18} />
+                </span>
+                <div>
+                  <span className="contact-label">Phone</span>
+                  <a href={PERSONAL_INFO.phoneHref} className="contact-value-link">
+                    {PERSONAL_INFO.phone}
+                  </a>
+                </div>
+              </li>
+
+              <li className="contact-card">
+                <span className="contact-icon" aria-hidden="true">
+                  <MapPinIcon size={18} />
+                </span>
+                <div>
+                  <span className="contact-label">Location</span>
+                  <span className="contact-value">{PERSONAL_INFO.location}</span>
+                </div>
+              </li>
+
+              <li className="contact-card">
+                <span className="contact-icon" aria-hidden="true">
+                  <GitHubIcon size={18} />
+                </span>
+                <div>
+                  <span className="contact-label">GitHub</span>
+                  <a
+                    href={PERSONAL_INFO.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-value-link"
+                  >
+                    github.com/{PERSONAL_INFO.githubHandle}
+                  </a>
+                </div>
+              </li>
+
+              <li className="contact-card">
+                <span className="contact-icon" aria-hidden="true">
+                  <LinkedInIcon size={18} />
+                </span>
+                <div>
+                  <span className="contact-label">LinkedIn</span>
+                  <a
+                    href={PERSONAL_INFO.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-value-link"
+                  >
+                    linkedin.com/in/{PERSONAL_INFO.linkedinHandle}
+                  </a>
+                </div>
               </li>
             </ul>
           </div>
@@ -168,18 +219,21 @@ export default function Contact() {
               )}
             </div>
 
-            <div>
+            <div className="form-actions">
               <button type="submit" className="btn btn-primary">
-                Send Message
+                Prepare Email Message
               </button>
+              <p className="form-note">
+                This static site validates your message locally and creates a{' '}
+                <code>mailto:</code> draft for your email app.
+              </p>
             </div>
 
             {submittedPayload && (
               <p className="form-status" role="status">
-                Thanks, {submittedPayload.name}. Your message has been validated.
-                Since this is a static site, you can also{' '}
-                <a href={mailtoHref}>open it in your email client</a> to send
-                directly.
+                Thanks, {submittedPayload.name}. Your message is ready —{' '}
+                <a href={mailtoHref}>open it in your email client</a> to send to{' '}
+                {PERSONAL_INFO.email}.
               </p>
             )}
           </form>

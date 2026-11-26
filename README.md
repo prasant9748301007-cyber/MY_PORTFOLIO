@@ -1,6 +1,6 @@
 # Prasant Khadka — Developer Portfolio
 
-Personal portfolio website built with React, Vite, HTML, CSS, and JavaScript.
+Personal developer portfolio website built with React, Vite, HTML, CSS, and JavaScript.
 
 ## Local Development
 
@@ -21,7 +21,6 @@ npm run preview
 
 All personal information, skills, education, and project entries live in [`src/data/portfolio.js`](src/data/portfolio.js):
 
-1. **Email Address**: Update `PERSONAL_INFO.email` in `src/data/portfolio.js`.
-2. **Profile Photo**: Place your image in `public/` (e.g., `public/profile.jpg`) and update `PERSONAL_INFO.profileImage` to `'/profile.jpg'`.
-3. **Projects & Skills**: Add or edit entries in `PROJECTS` and `SKILL_CATEGORIES`.
-4. **Deploy Changes**: Commit and push to the `main` branch. The GitHub Actions workflow in `.github/workflows/deploy.yml` automatically runs tests, builds `dist/`, and deploys to GitHub Pages.
+1. **Profile Photo**: Place your image in `public/` (e.g., `public/profile.jpg`) and update `PERSONAL_INFO.profileImage` to `'/profile.jpg'`.
+2. **Projects, Skills & Education**: Add or edit entries in `PROJECTS`, `SKILL_CATEGORIES`, and `EDUCATION_LIST`.
+3. **Deploy Changes**: Commit and push to the `main` branch. The GitHub Actions workflow in `.github/workflows/deploy.yml` automatically runs tests, builds `dist/`, and deploys to GitHub Pages.
