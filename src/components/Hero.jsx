@@ -1,7 +1,17 @@
 import { PERSONAL_INFO } from '../data/portfolio';
-import { GitHubIcon, LinkedInIcon } from './Icons';
+import SocialLinks from './SocialLinks';
+
+function resolvePublicAsset(path) {
+  if (/^https?:\/\//i.test(path)) {
+    return path;
+  }
+  const base = import.meta.env?.BASE_URL || '/';
+  return `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+}
 
 export default function Hero() {
+  const profileSrc = resolvePublicAsset(PERSONAL_INFO.profileImage);
+
   return (
     <section id="home" className="hero" aria-labelledby="hero-heading">
       <div className="container hero-grid">
@@ -12,7 +22,7 @@ export default function Hero() {
           </p>
 
           <h1 id="hero-heading" className="hero-title">
-            Hi, I&apos;m {PERSONAL_INFO.name}
+            Hi, I&apos;m {PERSONAL_INFO.name}.
           </h1>
 
           <p className="hero-subtitle">{PERSONAL_INFO.title}</p>
@@ -27,35 +37,20 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="hero-socials" aria-label="Social profiles">
-            <a
-              href={PERSONAL_INFO.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-social-link"
-            >
-              <GitHubIcon size={16} />
-              <span>GitHub</span>
-            </a>
-            <a
-              href={PERSONAL_INFO.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-social-link"
-            >
-              <LinkedInIcon size={16} />
-              <span>LinkedIn</span>
-            </a>
-          </div>
+          <SocialLinks
+            className="hero-socials"
+            iconSize={18}
+            ariaLabel="Hero social media profiles"
+          />
         </div>
 
         <div className="hero-photo-wrapper">
           <div className="hero-photo-frame">
             <img
-              src={PERSONAL_INFO.profileImage}
+              src={profileSrc}
               alt={PERSONAL_INFO.profileImageAlt}
-              width="240"
-              height="270"
+              width="1448"
+              height="1086"
             />
           </div>
         </div>

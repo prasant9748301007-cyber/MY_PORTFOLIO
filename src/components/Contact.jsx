@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolio';
 import { validateContactForm } from '../utils/validation';
-import { GitHubIcon, LinkedInIcon, MailIcon, MapPinIcon, PhoneIcon } from './Icons';
+import { MailIcon, MapPinIcon, PhoneIcon } from './Icons';
+import SocialLinks from './SocialLinks';
 
 const INITIAL_VALUES = {
   name: '',
@@ -113,37 +114,14 @@ export default function Contact() {
                 </div>
               </li>
 
-              <li className="contact-card">
-                <span className="contact-icon" aria-hidden="true">
-                  <GitHubIcon size={18} />
-                </span>
+              <li className="contact-card contact-card--social">
                 <div>
-                  <span className="contact-label">GitHub</span>
-                  <a
-                    href={PERSONAL_INFO.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-value-link"
-                  >
-                    github.com/{PERSONAL_INFO.githubHandle}
-                  </a>
-                </div>
-              </li>
-
-              <li className="contact-card">
-                <span className="contact-icon" aria-hidden="true">
-                  <LinkedInIcon size={18} />
-                </span>
-                <div>
-                  <span className="contact-label">LinkedIn</span>
-                  <a
-                    href={PERSONAL_INFO.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-value-link"
-                  >
-                    linkedin.com/in/{PERSONAL_INFO.linkedinHandle}
-                  </a>
+                  <span className="contact-label">Social Profiles</span>
+                  <SocialLinks
+                    className="contact-socials"
+                    iconSize={18}
+                    ariaLabel="Contact social media profiles"
+                  />
                 </div>
               </li>
             </ul>

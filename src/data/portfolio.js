@@ -1,13 +1,12 @@
 // Centralized portfolio content and verified project/CV data.
-// To use your own photo, place it in `public/` (e.g., `public/profile.jpg`)
-// and update `PERSONAL_INFO.profileImage` to `'/profile.jpg'`.
+// Profile photo is served from `public/images/profile.png`.
 
 export const PERSONAL_INFO = {
   name: 'Prasant Khadka',
   initials: 'PK',
   title: 'Aspiring Full-Stack Developer',
   tagline:
-    'Fourth-year Bachelor of Information Technology (BIT) student building web applications, backend services, and practical software projects. Currently seeking IT internship opportunities.',
+    'Fourth-year Bachelor of Information Technology (BIT) student interested in software development, web applications, and backend services. Currently looking for IT internship opportunities.',
   location: 'Dolakha, Nepal',
   phone: '+977 9748301007',
   phoneHref: 'tel:+9779748301007',
@@ -16,9 +15,38 @@ export const PERSONAL_INFO = {
   githubHandle: 'prasant9748301007-cyber',
   linkedinUrl: 'https://linkedin.com/in/prasant-khadka-7032bb345',
   linkedinHandle: 'prasant-khadka-7032bb345',
-  profileImage: '/profile-placeholder.svg',
-  profileImageAlt: 'Prasant Khadka profile photo placeholder',
+  instagramUrl: 'https://www.instagram.com/prashant__________7/',
+  facebookUrl: 'https://www.facebook.com/prashant.khadka.834740',
+  profileImage: '/images/profile.png',
+  profileImageAlt: 'Prasant Khadka coding at a modern workspace',
 };
+
+export const SOCIAL_LINKS = [
+  {
+    id: 'github',
+    label: 'GitHub',
+    href: PERSONAL_INFO.githubUrl,
+    ariaLabel: 'Prasant Khadka on GitHub (opens in a new tab)',
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    href: PERSONAL_INFO.linkedinUrl,
+    ariaLabel: 'Prasant Khadka on LinkedIn (opens in a new tab)',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    href: PERSONAL_INFO.instagramUrl,
+    ariaLabel: 'Prasant Khadka on Instagram (opens in a new tab)',
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    href: PERSONAL_INFO.facebookUrl,
+    ariaLabel: 'Prasant Khadka on Facebook (opens in a new tab)',
+  },
+];
 
 export const NAV_LINKS = [
   { label: 'Home', href: '#home' },

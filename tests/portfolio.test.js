@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import {
   ABOUT_INFO,
   EDUCATION_LIST,
@@ -7,6 +9,7 @@ import {
   PERSONAL_INFO,
   PROJECTS,
   SKILL_CATEGORIES,
+  SOCIAL_LINKS,
 } from '../src/data/portfolio.js';
 import { validateContactForm } from '../src/utils/validation.js';
 
@@ -19,6 +22,20 @@ test('personal information and navigation links are configured with real CV deta
   assert.ok(!PERSONAL_INFO.email.includes('example.com'));
   assert.equal(PERSONAL_INFO.githubUrl, 'https://github.com/prasant9748301007-cyber');
   assert.equal(PERSONAL_INFO.linkedinUrl, 'https://linkedin.com/in/prasant-khadka-7032bb345');
+  assert.equal(PERSONAL_INFO.instagramUrl, 'https://www.instagram.com/prashant__________7/');
+  assert.equal(PERSONAL_INFO.facebookUrl, 'https://www.facebook.com/prashant.khadka.834740');
+  assert.equal(PERSONAL_INFO.profileImage, '/images/profile.png');
+  assert.ok(existsSync(resolve(process.cwd(), 'public/images/profile.png')));
+
+  assert.equal(SOCIAL_LINKS.length, 4);
+  assert.deepEqual(
+    SOCIAL_LINKS.map((item) => item.id),
+    ['github', 'linkedin', 'instagram', 'facebook']
+  );
+  for (const item of SOCIAL_LINKS) {
+    assert.match(item.href, /^https:\/\//);
+    assert.ok(item.ariaLabel.length > 0);
+  }
 
   assert.equal(NAV_LINKS.length, 6);
   for (const link of NAV_LINKS) {

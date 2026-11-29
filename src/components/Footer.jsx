@@ -1,4 +1,5 @@
 import { NAV_LINKS, PERSONAL_INFO } from '../data/portfolio';
+import SocialLinks from './SocialLinks';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -22,29 +23,14 @@ export default function Footer() {
                 <a href={link.href}>{link.label}</a>
               </li>
             ))}
-            <li>
-              <a href={`mailto:${PERSONAL_INFO.email}`}>Email</a>
-            </li>
-            <li>
-              <a
-                href={PERSONAL_INFO.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a
-                href={PERSONAL_INFO.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn
-              </a>
-            </li>
           </ul>
         </nav>
+
+        <SocialLinks
+          className="footer-socials"
+          iconSize={18}
+          ariaLabel="Footer social media links"
+        />
       </div>
     </footer>
   );
