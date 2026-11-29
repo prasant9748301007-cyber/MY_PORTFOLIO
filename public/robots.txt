@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prasant9748301007-cyber.github.io/MY_PORTFOLIO/sitemap.xml
