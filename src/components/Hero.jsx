@@ -10,7 +10,10 @@ function resolvePublicAsset(path) {
 }
 
 export default function Hero() {
-  const profileSrc = resolvePublicAsset(PERSONAL_INFO.profileImage);
+  const avifSrcSet = `${resolvePublicAsset(PERSONAL_INFO.profileImageAvifSmall)} 560w, ${resolvePublicAsset(PERSONAL_INFO.profileImageAvif)} 1000w`;
+  const webpSrcSet = `${resolvePublicAsset(PERSONAL_INFO.profileImageSmall)} 560w, ${resolvePublicAsset(PERSONAL_INFO.profileImage)} 1000w`;
+  const fallbackSrc = resolvePublicAsset(PERSONAL_INFO.profileImageFallback);
+  const imageSizes = '(max-width: 768px) calc(100vw - 2.5rem), 500px';
 
   return (
     <section id="home" className="hero" aria-labelledby="hero-heading">
@@ -46,12 +49,19 @@ export default function Hero() {
 
         <div className="hero-photo-wrapper">
           <div className="hero-photo-frame">
-            <img
-              src={profileSrc}
-              alt={PERSONAL_INFO.profileImageAlt}
-              width="1448"
-              height="1086"
-            />
+            <picture>
+              <source type="image/avif" srcSet={avifSrcSet} sizes={imageSizes} />
+              <source type="image/webp" srcSet={webpSrcSet} sizes={imageSizes} />
+              <img
+                src={fallbackSrc}
+                alt={PERSONAL_INFO.profileImageAlt}
+                width="1000"
+                height="750"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
           </div>
         </div>
       </div>

@@ -12,6 +12,11 @@ import {
   SOCIAL_LINKS,
 } from '../src/data/portfolio.js';
 import { validateContactForm } from '../src/utils/validation.js';
+import {
+  CONTACT_COOLDOWN_MS,
+  getEmailJsConfig,
+  getRemainingCooldownSeconds,
+} from '../src/utils/contact.js';
 
 test('personal information and navigation links are configured with real CV details', () => {
   assert.equal(PERSONAL_INFO.name, 'Prasant Khadka');
@@ -24,8 +29,14 @@ test('personal information and navigation links are configured with real CV deta
   assert.equal(PERSONAL_INFO.linkedinUrl, 'https://linkedin.com/in/prasant-khadka-7032bb345');
   assert.equal(PERSONAL_INFO.instagramUrl, 'https://www.instagram.com/prashant__________7/');
   assert.equal(PERSONAL_INFO.facebookUrl, 'https://www.facebook.com/prashant.khadka.834740');
-  assert.equal(PERSONAL_INFO.profileImage, '/images/profile.png');
+  assert.equal(PERSONAL_INFO.profileImage, '/images/profile.webp');
+  assert.ok(existsSync(resolve(process.cwd(), 'public/images/profile.webp')));
+  assert.ok(existsSync(resolve(process.cwd(), 'public/images/profile-560.webp')));
+  assert.ok(existsSync(resolve(process.cwd(), 'public/images/profile.avif')));
+  assert.ok(existsSync(resolve(process.cwd(), 'public/images/profile-560.avif')));
+  assert.ok(existsSync(resolve(process.cwd(), 'public/images/profile.jpg')));
   assert.ok(existsSync(resolve(process.cwd(), 'public/images/profile.png')));
+  assert.ok(existsSync(resolve(process.cwd(), 'Focused Coder at a Modern Workspace.png')));
 
   assert.equal(SOCIAL_LINKS.length, 4);
   assert.deepEqual(
@@ -97,31 +108,67 @@ test('skills and education match CV categories and academic history', () => {
 });
 
 test('contact form validation catches invalid inputs and accepts valid inputs', () => {
-  const emptyErrors = validateContactForm({ name: ' ', email: '', message: '' });
+  const emptyErrors = validateContactForm({
+    name: ' ',
+    email: '',
+    subject: '',
+    message: '',
+  });
   assert.ok(emptyErrors.name);
   assert.ok(emptyErrors.email);
+  assert.ok(emptyErrors.subject);
   assert.ok(emptyErrors.message);
 
   const shortErrors = validateContactForm({
     name: 'A',
     email: 'not-an-email',
+    subject: 'Hi',
     message: 'Too short',
   });
   assert.ok(shortErrors.name);
   assert.ok(shortErrors.email);
+  assert.ok(shortErrors.subject);
   assert.ok(shortErrors.message);
 
   const longMessageErrors = validateContactForm({
     name: 'Recruiter Name',
     email: 'recruiter@company.com',
+    subject: 's'.repeat(151),
     message: 'x'.repeat(2001),
   });
+  assert.ok(longMessageErrors.subject);
   assert.ok(longMessageErrors.message);
 
   const validErrors = validateContactForm({
     name: 'Recruiter Name',
     email: 'recruiter@company.com',
+    subject: 'IT Internship Opportunity',
     message: 'Hello Prasant, we would like to discuss an IT internship.',
   });
   assert.deepEqual(validErrors, {});
+});
+
+test('EmailJS config and rate-limit helpers validate placeholders and cooldown', () => {
+  assert.equal(getEmailJsConfig({}).isConfigured, false);
+  assert.equal(
+    getEmailJsConfig({
+      VITE_EMAILJS_SERVICE_ID: 'your_service_id',
+      VITE_EMAILJS_TEMPLATE_ID: 'template_123',
+      VITE_EMAILJS_PUBLIC_KEY: 'pub_123',
+    }).isConfigured,
+    false
+  );
+  assert.equal(
+    getEmailJsConfig({
+      VITE_EMAILJS_SERVICE_ID: 'service_abc',
+      VITE_EMAILJS_TEMPLATE_ID: 'template_xyz',
+      VITE_EMAILJS_PUBLIC_KEY: 'public_key_123',
+    }).isConfigured,
+    true
+  );
+
+  const now = 1_700_000_000_000;
+  assert.equal(getRemainingCooldownSeconds(now, 0), 0);
+  assert.equal(getRemainingCooldownSeconds(now, now - 15_000), 45);
+  assert.equal(getRemainingCooldownSeconds(now, now - CONTACT_COOLDOWN_MS), 0);
 });

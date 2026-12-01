@@ -1,5 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolio';
+import {
+  getEmailJsConfig,
+  getRemainingCooldownSeconds,
+  recordSentTimestamp,
+} from '../utils/contact';
 import { validateContactForm } from '../utils/validation';
 import { MailIcon, MapPinIcon, PhoneIcon } from './Icons';
 import SocialLinks from './SocialLinks';
@@ -7,13 +12,17 @@ import SocialLinks from './SocialLinks';
 const INITIAL_VALUES = {
   name: '',
   email: '',
+  subject: '',
   message: '',
+  website: '',
 };
 
 export default function Contact() {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
-  const [submittedPayload, setSubmittedPayload] = useState(null);
+  const [isSending, setIsSending] = useState(false);
+  const [statusMessage, setStatusMessage] = useState(null);
+  const isSubmittingRef = useRef(false);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -27,39 +36,111 @@ export default function Contact() {
       });
     }
 
-    if (submittedPayload) {
-      setSubmittedPayload(null);
+    if (statusMessage) {
+      setStatusMessage(null);
     }
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const validationErrors = validateContactForm(values);
 
+    if (isSubmittingRef.current || isSending) {
+      return;
+    }
+
+    // Honeypot check: ignore automated bot submissions without faking success.
+    if (values.website.trim() !== '') {
+      setStatusMessage({
+        type: 'error',
+        text: `Unable to send your message automatically. Please email ${PERSONAL_INFO.email} directly.`,
+      });
+      return;
+    }
+
+    const validationErrors = validateContactForm(values);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      setSubmittedPayload(null);
+      setStatusMessage(null);
+      return;
+    }
+
+    const remainingCooldown = getRemainingCooldownSeconds();
+    if (remainingCooldown > 0) {
+      setStatusMessage({
+        type: 'error',
+        text: `Please wait ${remainingCooldown} second${remainingCooldown === 1 ? '' : 's'} before sending another message.`,
+      });
+      return;
+    }
+
+    const config = getEmailJsConfig();
+    if (!config.isConfigured) {
+      setStatusMessage({
+        type: 'error',
+        text: `Email sending is not configured yet. Please email me directly at ${PERSONAL_INFO.email}.`,
+      });
       return;
     }
 
     const cleaned = {
       name: values.name.trim(),
       email: values.email.trim(),
+      subject: values.subject.trim(),
       message: values.message.trim(),
     };
 
     setErrors({});
-    setSubmittedPayload(cleaned);
-    setValues(INITIAL_VALUES);
-  }
+    setStatusMessage(null);
+    setIsSending(true);
+    isSubmittingRef.current = true;
 
-  const mailtoHref = submittedPayload
-    ? `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
-        `Portfolio Inquiry from ${submittedPayload.name}`
-      )}&body=${encodeURIComponent(
-        `Name: ${submittedPayload.name}\nReply-To: ${submittedPayload.email}\n\n${submittedPayload.message}`
-      )}`
-    : null;
+    try {
+      const { default: emailjs } = await import('@emailjs/browser');
+      const response = await emailjs.send(
+        config.serviceId,
+        config.templateId,
+        {
+          name: cleaned.name,
+          email: cleaned.email,
+          title: cleaned.subject,
+          from_name: cleaned.name,
+          from_email: cleaned.email,
+          reply_to: cleaned.email,
+          subject: cleaned.subject,
+          message: cleaned.message,
+          to_name: PERSONAL_INFO.name,
+          to_email: PERSONAL_INFO.email,
+        },
+        { publicKey: config.publicKey }
+      );
+
+      if (response?.status && response.status >= 200 && response.status < 300) {
+        recordSentTimestamp();
+        setValues(INITIAL_VALUES);
+        setStatusMessage({
+          type: 'success',
+          text: `Thank you, ${cleaned.name}. Your message has been sent to ${PERSONAL_INFO.email}.`,
+        });
+      } else {
+        setStatusMessage({
+          type: 'error',
+          text: `Something went wrong while sending your message. Please try again or email ${PERSONAL_INFO.email}.`,
+        });
+      }
+    } catch (error) {
+      const detail =
+        typeof error?.text === 'string' && error.text.trim()
+          ? ` (${error.text.trim()})`
+          : '';
+      setStatusMessage({
+        type: 'error',
+        text: `Failed to send your message${detail}. Please try again or email me directly at ${PERSONAL_INFO.email}.`,
+      });
+    } finally {
+      isSubmittingRef.current = false;
+      setIsSending(false);
+    }
+  }
 
   return (
     <section id="contact" className="section section--tinted" aria-labelledby="contact-heading">
@@ -133,6 +214,19 @@ export default function Contact() {
             noValidate
             aria-label="Contact form"
           >
+            <div className="form-honeypot" aria-hidden="true">
+              <label htmlFor="contact-website">Website</label>
+              <input
+                id="contact-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={values.website}
+                onChange={handleChange}
+              />
+            </div>
+
             <div className="form-field">
               <label htmlFor="contact-name">Name</label>
               <input
@@ -142,6 +236,7 @@ export default function Contact() {
                 autoComplete="name"
                 value={values.name}
                 onChange={handleChange}
+                disabled={isSending}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'contact-name-error' : undefined}
                 placeholder="Your name"
@@ -163,6 +258,7 @@ export default function Contact() {
                 autoComplete="email"
                 value={values.email}
                 onChange={handleChange}
+                disabled={isSending}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'contact-email-error' : undefined}
                 placeholder="you@example.com"
@@ -176,6 +272,27 @@ export default function Contact() {
             </div>
 
             <div className="form-field">
+              <label htmlFor="contact-subject">Subject</label>
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                value={values.subject}
+                onChange={handleChange}
+                disabled={isSending}
+                aria-invalid={Boolean(errors.subject)}
+                aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
+                placeholder="Internship opportunity or project inquiry"
+                required
+              />
+              {errors.subject && (
+                <p id="contact-subject-error" className="form-error" role="alert">
+                  {errors.subject}
+                </p>
+              )}
+            </div>
+
+            <div className="form-field">
               <label htmlFor="contact-message">Message</label>
               <textarea
                 id="contact-message"
@@ -183,6 +300,7 @@ export default function Contact() {
                 rows="4"
                 value={values.message}
                 onChange={handleChange}
+                disabled={isSending}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={
                   errors.message ? 'contact-message-error' : undefined
@@ -198,20 +316,27 @@ export default function Contact() {
             </div>
 
             <div className="form-actions">
-              <button type="submit" className="btn btn-primary">
-                Prepare Email Message
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={isSending}
+                aria-busy={isSending}
+              >
+                {isSending ? 'Sending...' : 'Send Message'}
               </button>
               <p className="form-note">
-                This static site validates your message locally and creates a{' '}
-                <code>mailto:</code> draft for your email app.
+                Messages are sent directly to {PERSONAL_INFO.email}.
               </p>
             </div>
 
-            {submittedPayload && (
-              <p className="form-status" role="status">
-                Thanks, {submittedPayload.name}. Your message is ready —{' '}
-                <a href={mailtoHref}>open it in your email client</a> to send to{' '}
-                {PERSONAL_INFO.email}.
+            {statusMessage && (
+              <p
+                className={`form-status ${
+                  statusMessage.type === 'error' ? 'form-status--error' : ''
+                }`}
+                role={statusMessage.type === 'error' ? 'alert' : 'status'}
+              >
+                {statusMessage.text}
               </p>
             )}
           </form>

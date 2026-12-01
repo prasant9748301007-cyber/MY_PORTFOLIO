@@ -1,5 +1,6 @@
 // Centralized portfolio content and verified project/CV data.
-// Profile photo is served from `public/images/profile.png`.
+// Optimized profile photos (AVIF, WebP, JPEG fallback) are served from `public/images/`,
+// while the original PNG backup is preserved in `public/images/profile.png` and root.
 
 export const PERSONAL_INFO = {
   name: 'Prasant Khadka',
@@ -17,7 +18,11 @@ export const PERSONAL_INFO = {
   linkedinHandle: 'prasant-khadka-7032bb345',
   instagramUrl: 'https://www.instagram.com/prashant__________7/',
   facebookUrl: 'https://www.facebook.com/prashant.khadka.834740',
-  profileImage: '/images/profile.png',
+  profileImage: '/images/profile.webp',
+  profileImageSmall: '/images/profile-560.webp',
+  profileImageAvif: '/images/profile.avif',
+  profileImageAvifSmall: '/images/profile-560.avif',
+  profileImageFallback: '/images/profile.jpg',
   profileImageAlt: 'Prasant Khadka coding at a modern workspace',
 };
 
